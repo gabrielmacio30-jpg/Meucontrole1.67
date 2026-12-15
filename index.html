@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d0c" id="metaTheme">
+<title>Meu Controle</title>
+<link rel="manifest" id="mf">
+<style>
+:root{
+  --bg:#0b0d0c;
+  --surface:#121614;
+  --surface-2:#171c19;
+  --surface-3:#1d2420;
+  --ln:rgba(255,255,255,.075);
+  --ln-strong:rgba(255,255,255,.14);
+  --tx:#f2f6f4;
+  --mu:#8f9c94;
+  --g:#a855f7;
+  --g2:#7e22ce;
+  --gl:rgba(168,85,247,.26);
+  --gsoft:rgba(168,85,247,.12);
+  --rd:#ff6b6b;
+  --bl:#4fc3f7;
+  --am:#ffd54f;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.2,1.25,.38,1);
+  --spd:1;
+  --pad-card:18px;
+  --rad:22px;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100vh;overflow-x:hidden}
+body{
+  background:radial-gradient(ellipse 90% 42% at 50% -6%,var(--gsoft),transparent 62%),var(--bg);
+  color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
+  padding-bottom:104px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body.compact{--pad-card:14px;--rad:18px}
+body.no-anim *,body.no-anim *::before,body.no-anim *::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+}
+
+header{
+  padding:calc(22px + env(safe-area-inset-top)) 20px 10px;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:12px;
+}
+h1{margin:0;font-size:25px;font-weight:800;letter-spacing:-.025em}
+h1 span{color:var(--g);transition:color .2s var(--ease)}
+#frase,.mu,small{color:var(--mu);font-size:13.5px}
+#frase{margin-top:4px;line-height:1.35}
+small{display:block;margin-top:3px}
+.hdr-badge{
+  background:var(--surface-2);border:1px solid var(--ln);color:var(--tx);
+  border-radius:99px;padding:6px 11px;font-size:11.5px;font-weight:700;
+  white-space:nowrap;flex:none;
+}
+.hdr-badge b{color:var(--g)}
+
+main{padding:8px 16px 12px}
+
+@keyframes su{
+  from{opacity:0;transform:translate3d(0,10px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes pulseOnce{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.06)}
+  100%{transform:scale(1)}
+}
+@keyframes ond{
+  to{transform:translate3d(25%,0,0)}
+}
+@keyframes cai{
+  0%{opacity:1;transform:translate3d(0,-24px,0) scale(.75)}
+  75%{opacity:1}
+  100%{opacity:0;transform:translate3d(0,52px,0) scale(1.04)}
+}
+@keyframes ch{
+  0%{opacity:1;transform:translate3d(0,-10px,0) rotate(0deg)}
+  100%{opacity:0;transform:translate3d(0,104vh,0) rotate(640deg)}
+}
+
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.024),transparent 42%),var(--surface);
+  border:1px solid var(--ln);
+  border-radius:var(--rad);
+  padding:var(--pad-card);
+  margin-bottom:14px;
+  box-shadow:0 10px 28px rgba(0,0,0,.32);
+  animation:su calc(.22s * var(--spd)) var(--ease) both;
+  will-change:transform,opacity;
+}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.card-head h2{margin:0}
+h2{margin:0 0 12px;font-size:11.5px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.1em}
+h3{margin:0 0 12px;font-size:18px;letter-spacing:-.015em}
+
+input,textarea,select{
+  width:100%;
+  background:#0d100e;
+  border:1px solid var(--ln);
+  color:var(--tx);
+  border-radius:15px;
+  padding:13px 14px;
+  font-size:15.5px;
+  margin-bottom:10px;
+  font-family:inherit;
+  transition:border-color .16s var(--ease),box-shadow .16s var(--ease),background-color .16s var(--ease);
+}
+input:focus,textarea:focus,select:focus{
+  outline:none;border-color:var(--g);background:#101412;
+  box-shadow:0 0 0 3px var(--gl);
+}
+textarea{min-height:104px;resize:vertical;line-height:1.45}
+
+button{
+  background:linear-gradient(135deg,var(--g),var(--g2));
+  color:#fff;
+  border:0;
+  border-radius:15px;
+  padding:13px 16px;
+  font-size:14.5px;
+  font-weight:800;
+  width:100%;
+  cursor:pointer;
+  box-shadow:0 4px 16px var(--gl);
+  transition:transform .12s var(--spring),filter .14s var(--ease),background-color .14s var(--ease);
+  will-change:transform;
+}
+button:hover{filter:brightness(1.06)}
+button:active{transform:scale(.965)}
+button.sec{
+  background:var(--surface-2);color:var(--tx);
+  border:1px solid var(--ln);box-shadow:none;
+}
+button.sec:hover{border-color:var(--ln-strong);background:var(--surface-3)}
+button.peq{padding:8px 12px;font-size:12.5px;width:auto;border-radius:12px}
+
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.item{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+  padding:13px 0;border-bottom:1px solid var(--ln);
+  animation:su calc(.18s * var(--spd)) var(--ease) both;
+}
+.item:last-child{border-bottom:0;padding-bottom:2px}
+.x{background:none;color:var(--rd);width:auto;padding:4px 8px;font-size:20px;line-height:1;box-shadow:none;flex:none}
+.big{font-size:36px;font-weight:800;color:var(--g);line-height:1.1;letter-spacing:-.02em;display:inline-block}
+.pulo{animation:pulseOnce .28s var(--spring)}
+
+.bar{height:11px;background:#0d100e;border:1px solid var(--ln);border-radius:99px;overflow:hidden;margin:12px 0;position:relative}
+.bar>div{
+  height:100%;width:100%;transform:scaleX(0);transform-origin:left center;
+  background:linear-gradient(90deg,var(--g2),var(--g));
+  transition:transform calc(.42s * var(--spd)) var(--ease);
+  will-change:transform;
+}
+.vazio{color:var(--mu);text-align:center;padding:18px 10px;font-size:13.5px}
+.up{color:var(--rd)}.dn{color:var(--g)}
+
+.aba{display:none}
+.aba.on{display:block;animation:su calc(.2s * var(--spd)) var(--ease) both}
+
+nav{
+  position:fixed;bottom:0;left:0;right:0;display:flex;
+  background:rgba(11,13,12,.92);backdrop-filter:blur(20px) saturate(140%);
+  border-top:1px solid var(--ln);
+  padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:20;
+}
+nav button{
+  background:none;color:var(--mu);border-radius:12px;font-size:9.5px;font-weight:700;
+  padding:7px 1px;flex:1;min-width:0;box-shadow:none;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:color .14s var(--ease),background-color .14s var(--ease);
+}
+nav button:hover{filter:none;background:rgba(255,255,255,.03)}
+nav button:active{transform:scale(.94)}
+nav button span{
+  display:block;font-size:18px;margin-bottom:2px;
+  transition:transform .22s var(--spring);will-change:transform;
+}
+nav button.on{color:var(--g);background:var(--gsoft)}
+nav button.on span{transform:translate3d(0,-2px,0) scale(1.12)}
+
+.cw{display:flex;align-items:center;gap:18px}
+.copo{
+  position:relative;width:72px;height:102px;border:2.5px solid var(--bl);
+  border-top:0;border-radius:6px 6px 22px 22px;overflow:hidden;
+  background:#0d100e;flex:none;box-shadow:inset 0 -8px 18px rgba(79,195,247,.12);
+}
+.nivel{
+  position:absolute;left:0;right:0;bottom:0;height:100%;
+  transform:translate3d(0,100%,0);
+  background:linear-gradient(#5fd0ff,#1e88c9);
+  transition:transform calc(.5s * var(--spd)) var(--ease);
+  will-change:transform;
+}
+.nivel::before{
+  content:"";position:absolute;left:-50%;width:200%;height:14px;top:-9px;
+  background:rgba(95,208,255,.55);border-radius:45%;
+  animation:ond 2.6s linear infinite;will-change:transform;
+}
+
+.gota{position:fixed;font-size:24px;pointer-events:none;z-index:50;animation:cai .65s var(--ease) forwards;will-change:transform,opacity}
+.conf{position:fixed;top:-12px;width:9px;height:13px;border-radius:2px;pointer-events:none;z-index:60;animation:ch 1.45s ease-in forwards;will-change:transform,opacity}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;width:auto;background:var(--surface-2);color:var(--mu);
+  border:1px solid var(--ln);border-radius:99px;padding:8px 14px;
+  font-size:12.5px;font-weight:700;box-shadow:none;
+  transition:background-color .14s var(--ease),color .14s var(--ease),transform .14s var(--spring),border-color .14s var(--ease);
+}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g);box-shadow:0 3px 12px var(--gl)}
+
+.exc{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}
+.exc:last-child{border-bottom:0}
+.art{
+  width:76px;height:76px;flex:none;background:#0d100e;border-radius:16px;
+  border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.art svg{width:66px;height:66px}
+.art.sm{width:54px;height:54px;border-radius:13px}.art.sm svg{width:46px;height:46px}
+.art.xs{width:40px;height:40px;border-radius:11px}.art.xs svg{width:34px;height:34px}
+.ei{flex:1;min-width:0}.ei b{display:block;font-size:15px}.ei small{margin:4px 0 8px;line-height:1.38}
+
+.tag{
+  display:inline-block;background:var(--gsoft);color:var(--g);
+  border-radius:8px;padding:3px 8px;font-size:11px;font-weight:700;
+}
+.tag.meta{background:rgba(79,195,247,.12);color:var(--bl);margin-left:4px}
+.tag.lvl{background:rgba(255,213,79,.12);color:var(--am);margin-left:4px}
+
+.tema-card{
+  border:1px solid var(--ln);background:var(--surface-2);border-radius:18px;
+  padding:15px;margin-bottom:12px;
+  transition:border-color .16s var(--ease),transform .16s var(--spring);
+}
+.tema-card:last-child{margin-bottom:0}
+.tema-card:hover{border-color:var(--ln-strong);transform:translate3d(0,-1px,0)}
+.tema-desc{color:var(--mu);font-size:13px;margin:8px 0 10px;line-height:1.42}
+
+.mini-strip{
+  display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;
+  scrollbar-width:none;
+}
+.mini-strip::-webkit-scrollbar{display:none}
+.mini-pill{
+  flex:none;display:flex;align-items:center;gap:8px;
+  background:#0f1311;border:1px solid var(--ln);border-radius:12px;
+  padding:5px 10px 5px 5px;font-size:12px;
+}
+.mini-pill b{display:block;font-size:12px;white-space:nowrap}
+.mini-pill span{color:var(--mu);font-size:11px}
+
+.tb{border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:12px;background:var(--surface-2)}
+.sr{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sr .n{flex:0 0 24px;text-align:center;color:var(--mu);font-weight:800}
+.sr input{flex:1;min-width:0;margin:0;padding:11px;text-align:center}
+.sr small{margin:0;flex:1;text-align:center}
+.ok{
+  flex:0 0 44px;width:44px;padding:11px 0;background:var(--surface-2);
+  color:var(--mu);border:1px solid var(--ln);box-shadow:none;
+  transition:background-color .14s var(--ease),color .14s var(--ease),transform .18s var(--spring);
+}
+.ok.feito{background:var(--g);color:#fff;border-color:var(--g);transform:scale(1.04)}
+
+.guide-item{
+  border:1px solid var(--ln);background:var(--surface-2);border-radius:15px;
+  margin-bottom:9px;overflow:hidden;transition:border-color .15s var(--ease);
+}
+.guide-item:last-child{margin-bottom:0}
+.guide-item.open{border-color:var(--g)}
+.guide-q{
+  width:100%;background:none;color:var(--tx);box-shadow:none;border-radius:0;
+  padding:14px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-size:13.8px;font-weight:700;
+}
+.guide-q:hover{filter:none;background:rgba(255,255,255,.02)}
+.guide-q .arr{color:var(--g);transition:transform .2s var(--ease);font-size:16px;flex:none}
+.guide-item.open .guide-q .arr{transform:rotate(180deg)}
+.guide-a{
+  display:none;padding:0 14px 14px;color:var(--mu);font-size:13.5px;line-height:1.55;
+  border-top:1px solid var(--ln);
+}
+.guide-item.open .guide-a{display:block;animation:su .18s var(--ease) both}
+.guide-a ul{margin:8px 0 0;padding-left:18px}
+.guide-a li{margin-bottom:5px}
+
+/* Notas com data e hora */
+.nota-card{
+  border:1px solid var(--ln);background:var(--surface-2);border-radius:16px;
+  padding:13px 14px;margin-bottom:10px;
+  animation:su calc(.18s * var(--spd)) var(--ease) both;
+}
+.nota-card:last-child{margin-bottom:0}
+.nota-meta{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  margin-bottom:6px;
+}
+.nota-dt{
+  font-size:11.5px;font-weight:700;color:var(--g);
+  background:var(--gsoft);padding:3px 9px;border-radius:8px;
+}
+.nota-txt{font-size:14px;line-height:1.5;color:var(--tx);white-space:pre-wrap;word-break:break-word}
+
+/* Fotos dedicadas: Corpo e Comida */
+.foto-drop{
+  border:1.5px dashed var(--ln-strong);background:var(--surface-2);
+  border-radius:18px;padding:16px 14px;text-align:center;margin-bottom:12px;
+  transition:border-color .16s var(--ease),background-color .16s var(--ease);
+}
+.foto-drop:hover{border-color:var(--g);background:var(--gsoft)}
+.foto-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:11px;
+}
+.foto-item{
+  border:1px solid var(--ln);background:var(--surface-2);border-radius:16px;
+  overflow:hidden;animation:su calc(.2s * var(--spd)) var(--ease) both;
+}
+.foto-thumb{
+  width:100%;aspect-ratio:3/4;object-fit:cover;display:block;
+  background:#0d100e;cursor:pointer;
+}
+.foto-thumb.comida{aspect-ratio:4/3}
+.foto-info{padding:10px}
+.foto-dt{font-size:11.5px;font-weight:800;color:var(--g)}
+.foto-leg{font-size:12.5px;color:var(--tx);margin-top:4px;line-height:1.35;word-break:break-word}
+.foto-rodape{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px}
+
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.swatch{
+  display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:13px;
+  background:var(--surface-2);border:1px solid var(--ln);color:var(--tx);font-size:13px;
+  box-shadow:none;justify-content:flex-start;
+}
+.swatch.on{border-color:var(--g);background:var(--gsoft)}
+.swatch i{width:16px;height:16px;border-radius:50%;display:inline-block;flex:none}
+
+.modal{
+  position:fixed;inset:0;background:rgba(0,0,0,0);z-index:40;
+  display:none;align-items:flex-end;
+  transition:background-color .2s var(--ease);
+}
+.modal.on{display:flex;background:rgba(0,0,0,.76);backdrop-filter:blur(6px)}
+.modal>div{
+  background:var(--surface);width:100%;max-height:90vh;overflow:auto;
+  border-radius:24px 24px 0 0;padding:20px;border-top:1px solid var(--ln-strong);
+  transform:translate3d(0,100%,0);transition:transform .26s var(--ease);
+  will-change:transform;
+}
+.modal.on>div{transform:translate3d(0,0,0)}
+
+.timer{font-size:34px;font-weight:800;text-align:center;color:var(--g);margin:8px 0}
+.ck{
+  display:flex;align-items:center;gap:10px;padding:8px 10px;
+  border-radius:12px;border:1px solid var(--ln);background:var(--surface-2);margin-bottom:8px;
+}
+.ck input{width:auto;margin:0;accent-color:var(--g)}
+.search-box{margin-bottom:10px;padding:11px 14px;font-size:14px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Meu <span>Controle</span></h1>
+    <div id="frase"></div>
+  </div>
+  <div class="hdr-badge" id="hdrStatus"><b>120Hz</b> · Clean</div>
+</header>
+
+<main>
+  <!-- INÍCIO -->
+  <section class="aba on" id="a-inicio">
+    <div class="card">
+      <h2>Água hoje</h2>
+      <div class="cw">
+        <div class="copo"><div class="nivel" id="nv"></div></div>
+        <div style="flex:1">
+          <div class="big" id="aT">0,00 L</div>
+          <div class="bar"><div id="aB"></div></div>
+          <div class="mu" id="aM"></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="sec" data-agua="0.25">+0,25 L</button>
+        <button class="sec" data-agua="0.5">+0,5 L</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="card"><h2>Refeições hoje</h2><div class="big" id="rR">0</div></div>
+      <div class="card"><h2>Treinos hoje</h2><div class="big" id="rT">0</div></div>
+    </div>
+    <div class="row">
+      <div class="card"><h2>Peso</h2><div class="big" id="rP">--</div><div class="mu" id="rPM"></div></div>
+      <div class="card"><h2>Fotos</h2><div class="big" id="rF">0</div><div class="mu" id="rFM"></div></div>
+    </div>
+  </section>
+
+  <!-- COMIDA -->
+  <section class="aba" id="a-comida">
+    <div class="card">
+      <h2>Nova refeição</h2>
+      <select id="rt">
+        <option>Café da manhã</option>
+        <option>Lanche da manhã</option>
+        <option>Almoço</option>
+        <option>Lanche da tarde</option>
+        <option>Jantar</option>
+        <option>Ceia</option>
+      </select>
+      <textarea id="rx" style="min-height:80px" placeholder="O que você comeu?"></textarea>
+      <button data-act="addRef">Salvar refeição</button>
+    </div>
+    <div class="card"><h2>Hoje</h2><div id="lr"></div></div>
+    <div class="card"><h2>Guia de Nutrição</h2><div id="guiaComida"></div></div>
+  </section>
+
+  <!-- ÁGUA -->
+  <section class="aba" id="a-agua">
+    <div class="card">
+      <h2>Beber água</h2>
+      <div class="big" id="aT2" style="margin-bottom:12px">0,00 L</div>
+      <div class="row">
+        <button class="sec" data-agua="0.25">+0,25 L</button>
+        <button class="sec" data-agua="0.5">+0,5 L</button>
+        <button class="sec" data-agua="1">+1 L</button>
+      </div>
+      <div style="height:10px"></div>
+      <div class="row">
+        <input id="aO" type="number" step="0.05" placeholder="Outro valor (L)">
+        <button style="flex:0 0 40%" data-act="aguaO">Somar</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Meta diária (litros)</h2>
+      <div class="row">
+        <input id="mA" type="number" step="0.1" placeholder="Ex: 3">
+        <button style="flex:0 0 40%" class="sec" data-act="mA">Salvar</button>
+      </div>
+    </div>
+    <div class="card"><h2>Registros de hoje</h2><div id="la"></div></div>
+  </section>
+
+  <!-- TREINO -->
+  <section class="aba" id="a-treino">
+    <div class="card"><h2>Treino de hoje</h2><div id="ses"></div></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Treinos montados & Guias</h2>
+        <button class="sec peq" data-act="novoT">+ Criar treino</button>
+      </div>
+      <div class="chips" id="tfl"></div>
+      <div id="temasLib"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Meus treinos salvos</h2>
+        <button class="sec peq" data-act="novoT">+ Novo</button>
+      </div>
+      <div id="mt"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Biblioteca de exercícios</h2>
+        <button class="sec peq" data-act="novoExModal">+ Novo exercício</button>
+      </div>
+      <input id="buscaEx" class="search-box" type="search" placeholder="Buscar exercício ou músculo...">
+      <div class="chips" id="fl"></div>
+      <div id="lib"></div>
+    </div>
+
+    <div class="card"><h2>Guia de Execução & Evolução</h2><div id="guiaTreino"></div></div>
+    <div class="card"><h2>Histórico</h2><div id="hi"></div></div>
+  </section>
+
+  <!-- PESO -->
+  <section class="aba" id="a-peso">
+    <div class="card">
+      <h2>Nova pesagem</h2>
+      <input id="pI" type="number" step="0.1" placeholder="Peso (kg)">
+      <button data-act="addPeso">Salvar peso</button>
+    </div>
+    <div class="card">
+      <h2>Minha meta (kg)</h2>
+      <div class="row">
+        <input id="mP" type="number" step="0.1" placeholder="Ex: 75">
+        <button style="flex:0 0 40%" class="sec" data-act="mP">Salvar</button>
+      </div>
+      <div class="mu" id="fM"></div>
+    </div>
+    <div class="card"><h2>Histórico</h2><div id="lp"></div></div>
+  </section>
+
+  <!-- FOTOS (CORPO E COMIDA) -->
+  <section class="aba" id="a-fotos">
+    <div class="chips" id="fotoCatChips" style="margin-bottom:10px">
+      <button class="chip on" data-foto-cat="corpo">💪 Fotos do corpo</button>
+      <button class="chip" data-foto-cat="comida">🍽️ Fotos da comida</button>
+    </div>
+
+    <!-- ÁREA DEDICADA: FOTOS DO CORPO -->
+    <div id="area-foto-corpo">
+      <div class="card">
+        <h2>Nova foto do corpo</h2>
+        <div class="foto-drop">
+          <div style="font-size:28px;margin-bottom:6px">💪</div>
+          <div style="font-weight:700;font-size:14.5px">Escolher foto do corpo na galeria</div>
+         
